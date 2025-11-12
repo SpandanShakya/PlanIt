@@ -34,7 +34,7 @@ namespace PlanIt.Controllers
                     attachmentsQuery = attachmentsQuery.Where(a => a.TaskId == taskId.Value);
 
                     // Store for view if needed.
-                    ViewBag.TaskId = taskId.Value; 
+                    ViewBag.TaskId = taskId.Value;
                 }
 
                 var attachments = await attachmentsQuery.ToListAsync();
@@ -270,7 +270,7 @@ namespace PlanIt.Controllers
                 if (System.IO.File.Exists(filePath))
                 {
                     // Remove the file from disk.
-                    System.IO.File.Delete(filePath); 
+                    System.IO.File.Delete(filePath);
                 }
 
                 // Remove the attachment record from the database.
