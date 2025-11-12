@@ -14,47 +14,36 @@
 ✅ Project Management
 
 Create, edit, and delete projects
-
 Assign a project creator (user)
-
 Track project timelines and statuses
 
 ✅ Task Management
 
 Add, edit, and view tasks under specific projects
-
 Assign tasks to users
-
 Set task priority, due date, and status
-
 Filter and search tasks easily
 
 ✅ Comment System
 
 Add comments for each task
-
 View all discussions related to a specific task
 
 ✅ Attachments
 
 Upload and manage files related to tasks
-
 View uploaded files directly in the browser
-
 Automatically remove physical files when deleted from the database
 
 ✅ User Management
 
 Manage project creators and task assignees
-
 Display assigned users with full names
 
 ✅ Modern UI
 
 Clean, responsive Bootstrap-based design
-
 Dynamic search and project filters
-
 Icons and badges for better task visualization
 
 🛠️ Tech Stack
@@ -115,19 +104,15 @@ For a SQL Server instance:
 3️⃣ Create Attachments Folder
 
 Create the folder manually if it doesn’t exist:
-
 mkdir wwwroot/attachments
-
 Ensure the app has read/write permissions for this folder.
 
 4️⃣ Apply Database Migrations
 
 Run the following commands from the project root:
-
 dotnet ef database update
 
 If you modify models:
-
 dotnet ef migrations add YourMigrationName
 dotnet ef database update
 
@@ -174,25 +159,17 @@ User → Creates Project → Adds Tasks → Assigns Users → Uploads Attachment
 Entity Relationships:
 
 Project (1) → (M) Task
-
 Task (1) → (M) Attachment
-
 Task (1) → (M) Comment
-
 User (1) → (M) Project (CreatedBy)
-
 User (1) → (M) Task (AssignedTo)
 
 🔐 Validation & Error Handling
 
 Validation handled via Data Annotations ([Required], [StringLength], [EmailAddress], etc.)
-
 Controllers check ModelState.IsValid for POST actions.
-
 Database operations are wrapped in try-catch blocks for safety.
-
 File I/O operations safely handle missing or inaccessible files.
-
 Cascade delete prevention handled via OnDelete(DeleteBehavior.Restrict) or DeleteBehavior.NoAction.
 
 📂 File Uploads & Serving
@@ -200,19 +177,14 @@ Cascade delete prevention handled via OnDelete(DeleteBehavior.Restrict) or Delet
 Uploaded files are stored under wwwroot/attachments/ for direct access.
 
 Example:
-
 /attachments/your-file.pdf
 
 When uploading:
-
 Use <input type="file" />
-
 Upload with IFormFile
-
 Save relative path in the database
 
 When deleting:
-
 Remove both the DB record and the physical file (if it exists)
 
 ⚠️ Troubleshooting & Notes
@@ -220,45 +192,32 @@ Remove both the DB record and the physical file (if it exists)
 ❗ EF Tools Missing
 
 Install Entity Framework CLI tools:
-
 dotnet tool install --global dotnet-ef
 
 Add scaffolding support:
-
 dotnet add package Microsoft.VisualStudio.Web.CodeGeneration.Design
 
 ❗ 404 When Opening Attachments
 
 Ensure:
-
 File exists under wwwroot/attachments/
-
 File path uses relative path (attachments/filename.ext)
-
 app.UseStaticFiles() is added in Program.cs
 
 🧩 Development Notes
 
 Use ViewBag or ViewData for dropdowns (projects, users)
-
 Use eager loading (.Include(...)) for related entities in list/detail views
-
 Keep foreign key properties for binding on POST requests
-
 Preserve foreign key values on edit to avoid overwriting relationships
 
 🚧 Future Enhancements
 
 🔔 Real-time notifications with SignalR
-
 👥 Role-based access control using ASP.NET Identity
-
 📊 Analytics dashboard (task completion, overdue rates)
-
 ☁️ Cloud storage integration (Azure Blob / AWS S3)
-
 📨 Email notifications for task updates and deadlines
-
 👨‍💻 Developer Info
 
 Author: Spandan Shakya
