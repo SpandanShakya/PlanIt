@@ -4,13 +4,13 @@
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat&logo=asp.net&logoColor=white)](https://dotnet.microsoft.com/apps/aspnet)
 [![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 **PlanIt** is a web-based project and task management system built with **ASP.NET Core MVC** and **SQL Server**, designed to help teams organize projects, assign tasks, upload attachments, and collaborate efficiently.
 
 ---
 
 🚀 Features
+
 ✅ Project Management
 
 Create, edit, and delete projects
@@ -66,6 +66,7 @@ ORM Entity Framework Core
 Language C#
 IDE Visual Studio 2022 / VS Code
 File Storage Local directory (wwwroot/attachments/)
+
 📁 Folder Structure
 
 PlanIt/
@@ -92,6 +93,7 @@ PlanIt/
 └── README.md # Project documentation
 
 ⚙️ Installation & Setup
+
 1️⃣ Clone the Repository
 git clone https://github.com/yourusername/PlanIt.git
 cd PlanIt
@@ -214,15 +216,6 @@ When deleting:
 Remove both the DB record and the physical file (if it exists)
 
 ⚠️ Troubleshooting & Notes
-❗ Multiple Cascade Paths (SQL Error 1785)
-
-Use:
-
-.OnDelete(DeleteBehavior.Restrict)
-
-or
-
-.OnDelete(DeleteBehavior.NoAction)
 
 ❗ EF Tools Missing
 
