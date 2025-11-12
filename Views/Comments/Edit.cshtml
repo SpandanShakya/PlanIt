@@ -1,0 +1,89 @@
+@model PlanIt.Models.Comment
+
+@{
+    // Set the page title for the view
+    ViewData["Title"] = "Edit Comment";
+}
+
+<div class="container my-3">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-pencil-square text-primary me-2"></i>Edit Comment
+        </h1>
+        <!-- Navigation: Back to Comment List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle me-1"></i>Back to Comments
+        </a>
+    </div>
+
+    <!-- Card Container for Form -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Header -->
+            <h4 class="mb-3 text-secondary">Comment Details</h4>
+            <hr />
+
+            <!-- Edit Comment Form -->
+            <form asp-action="Edit">
+                <!-- Hidden input to track Comment ID -->
+                <input type="hidden" asp-for="CommentId" />
+
+                <!-- Validation summary -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Comment Content -->
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label fw-semibold">Content</label>
+                    <input asp-for="Content" class="form-control" placeholder="Enter comment content" />
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+
+                <!-- User and Task Info (readonly) -->
+                <div class="row">
+                    <!-- User -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">User</label>
+                        <input type="text" class="form-control" value="@Model.User.FullName" readonly />
+                        <!-- Hidden input for UserId to post back -->
+                        <input type="hidden" asp-for="UserId" />
+                    </div>
+
+                    <!-- Task -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Task</label>
+                        <input type="text" class="form-control" value="@Model.Task.Title" readonly />
+                        <!-- Hidden input for TaskId to post back -->
+                        <input type="hidden" asp-for="TaskId" />
+                    </div>
+                </div>
+
+                <!-- Created At (readonly) -->
+                <div class="col-md-6 mb-5">
+                    <label class="form-label fw-semibold">Created At</label>
+                    <input type="text" class="form-control" value="@Model.CreatedAt.ToString("g")" readonly />
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- Save Button -->
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-save me-1"></i>Save
+                    </button>
+
+                    <!-- Delete Button -->
+                    <a asp-action="Delete" asp-route-id="@Model.CommentId" class="btn btn-outline-danger px-4">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        // Include validation scripts partial
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

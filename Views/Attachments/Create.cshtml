@@ -1,0 +1,62 @@
+@model PlanIt.Models.Attachment
+
+@{
+    ViewData["Title"] = "Create Attachment";
+}
+
+<!-- ==========================
+     Create Attachment Page
+     Displays a form to upload a new attachment and associate it with a task.
+     ========================== -->
+<div class="container py-5">
+
+    <!-- ===== Header Section ===== -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-paperclip text-primary me-2"></i>Create Attachment
+        </h1>
+
+        <!-- Back to attachment list -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- ===== Form Card ===== -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+
+            @* Form for uploading a new file attachment *@
+            <form asp-action="Create" enctype="multipart/form-data">
+
+                <!-- Display model-level validation errors -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Task selection dropdown -->
+                <div class="mb-3">
+                    <label asp-for="TaskId" class="form-label fw-semibold text-secondary">Task</label>
+                    <select asp-for="TaskId" class="form-select" asp-items="ViewBag.TaskId"></select>
+                </div>
+
+                <!-- File upload input -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-secondary">Upload File</label>
+                    <input type="file" name="UploadedFile" class="form-control" />
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-upload me-1"></i> Upload
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Validation Scripts Section ===== -->
+@section Scripts {
+    @* Includes client-side validation for form fields *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

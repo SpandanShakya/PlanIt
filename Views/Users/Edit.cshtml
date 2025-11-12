@@ -1,0 +1,98 @@
+@model PlanIt.Models.User
+
+@{
+    ViewData["Title"] = "Edit User"; // Page title
+}
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- Page Title with Pencil Icon -->
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-pencil-square text-primary me-2"></i>Edit User
+        </h1>
+        <!-- Back Button to Users List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Title -->
+            <h4 class="fw-semibold text-dark mb-3">User Details</h4>
+            <hr />
+
+            <!-- Edit Form -->
+            <form asp-action="Edit">
+                <!-- Display Model Validation Errors -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Hidden field for UserId to identify user during update -->
+                <input type="hidden" asp-for="UserId" />
+
+                <!-- Form Grid -->
+                <div class="row g-3">
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="col-md-6">
+                        <label asp-for="PasswordHash" class="form-label fw-semibold"></label>
+                        <input asp-for="PasswordHash" class="form-control" />
+                        <span asp-validation-for="PasswordHash" class="text-danger"></span>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Role" class="form-label fw-semibold">Role</label>
+                        <select asp-for="Role" class="form-select">
+                            <option value="">Select Role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Member">Member</option>
+                        </select>
+                        <span asp-validation-for="Role" class="text-danger"></span>
+                    </div>
+
+                    <!-- Created At (Read-only) -->
+                    <div class="col-md-6">
+                        <label asp-for="CreatedAt" class="form-label fw-semibold"></label>
+                        <input asp-for="CreatedAt" class="form-control" readonly />
+                        <span asp-validation-for="CreatedAt" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <!-- Save Changes Button -->
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Save Changes
+                    </button>
+                    <!-- Delete User Button -->
+                    <a asp-action="Delete" asp-route-id="@Model.UserId" class="btn btn-outline-danger px-4">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        // Include client-side validation scripts
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

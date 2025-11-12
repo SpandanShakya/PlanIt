@@ -1,0 +1,69 @@
+@model PlanIt.Models.User
+
+@{
+    ViewData["Title"] = "Delete User"; // Set the page title
+}
+
+<div class="container my-2">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- Page Title with Trash Icon -->
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-trash-fill text-primary me-2"></i>Delete User
+        </h1>
+        <!-- Back Button to Users List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container for User Details -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Title -->
+            <h4 class="text-secondary">User Details</h4>
+            <hr />
+
+            <!-- Display User Information in Definition List -->
+            <dl class="row mb-4">
+                <dt class="col-sm-2">Name</dt>
+                <dd class="col-sm-10 mb-0">
+                    <span class="form-control-plaintext">@Model.FullName</span>
+                </dd>
+
+                <dt class="col-sm-2">Email</dt>
+                <dd class="col-sm-10 mb-0">
+                    <span class="form-control-plaintext">@Model.Email</span>
+                </dd>
+
+                <dt class="col-sm-2">Role</dt>
+                <dd class="col-sm-10 mb-0">
+                    <span class="form-control-plaintext">@Model.Role</span>
+                </dd>
+
+                <dt class="col-sm-2">Created At</dt>
+                <dd class="col-sm-10 mb-0">
+                    <span class="form-control-plaintext">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm:ss")</span>
+                </dd>
+            </dl>
+
+            <!-- Delete Confirmation Form -->
+            <form asp-action="Delete" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                <!-- Hidden input to pass the User ID -->
+                <input type="hidden" asp-for="UserId" />
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- Delete Button -->
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                    <!-- Cancel Button -->
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+@model PlanIt.Models.User
+
+@{
+    ViewData["Title"] = "Create User"; // Set the page title
+}
+
+<div class="container my-3">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- Page Title with Icon -->
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-plus-circle text-primary me-2"></i>Add User
+        </h1>
+        <!-- Back Button to Users List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container for Form -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Title -->
+            <h4 class="mb-3 text-secondary">User Details</h4>
+            <hr />
+
+            <!-- User Creation Form -->
+            <form asp-action="Create">
+                <!-- Display validation summary errors -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Full Name Input -->
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label fw-semibold">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <!-- Email Input -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Password Input -->
+                <div class="mb-3">
+                    <label asp-for="PasswordHash" class="form-label fw-semibold">Password</label>
+                    <input asp-for="PasswordHash" class="form-control" placeholder="Enter password" />
+                    <span asp-validation-for="PasswordHash" class="text-danger"></span>
+                </div>
+
+                <!-- Role Dropdown -->
+                <div class="mb-5">
+                    <label asp-for="Role" class="form-label fw-semibold">Role</label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="">Select Role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Member">Member</option>
+                    </select>
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-save me-1"></i> Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Include client-side validation scripts *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,88 @@
+@model PlanIt.Models.Task
+
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-list-check text-primary me-2"></i>Task Details
+        </h1>
+        <!-- Back to Task List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Task Details Card -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Task Title -->
+            <h4 class="fw-semibold text-dark mb-3">@Model.Title</h4>
+
+            <!-- Task Description -->
+            <p class="text-muted mb-4">@Model.Description</p>
+
+            <!-- Task Info Grid -->
+            <div class="row mb-3">
+                <!-- Priority Badge -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Priority:</strong>
+                    <div>
+                        <span class="badge
+                            @(Model.Priority == "High" ? "bg-danger" : Model.Priority == "Medium" ? "bg-warning text-dark" : "bg-secondary")">
+                            @Model.Priority
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Status:</strong>
+                    <div>
+                        <span class="badge
+                            @(Model.Status == "Completed" ? "bg-success" : Model.Status == "In Progress" ? "bg-primary" : "bg-secondary")">
+                            @Model.Status
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project Name -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Project:</strong>
+                    <div>@Model.Project?.ProjectName</div>
+                </div>
+
+                <!-- Assigned User -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Assigned To:</strong>
+                    <div>@Model.AssignedUser?.FullName</div>
+                </div>
+
+                <!-- Due Date -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Due Date:</strong>
+                    <div>@Model.DueDate.ToString("MMMM dd, yyyy")</div>
+                </div>
+
+                <!-- Created At -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Created At:</strong>
+                    <div>@Model.CreatedAt.ToString("MMMM dd, yyyy HH:mm")</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.TaskId" class="btn btn-primary">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

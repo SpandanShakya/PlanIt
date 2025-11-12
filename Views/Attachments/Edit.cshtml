@@ -1,0 +1,85 @@
+@model PlanIt.Models.Attachment
+
+@{
+    ViewData["Title"] = "Edit Attachment";
+}
+
+<!-- ===================================== -->
+<!-- Page: Edit Attachment -->
+<!-- Description: Allows users to modify attachment details -->
+<!-- ===================================== -->
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-paperclip text-primary me-2"></i>Edit Attachment
+        </h1>
+        <!-- Back to list button -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Edit Form Card -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Header -->
+            <h4 class="fw-semibold text-dark mb-3">Attachment Information</h4>
+            <hr />
+
+            <!-- Edit Form -->
+            <form asp-action="Edit" method="post">
+                <!-- Hidden fields (preserved values) -->
+                <input type="hidden" asp-for="AttachmentId" />
+                <input type="hidden" asp-for="FilePath" />
+                <input type="hidden" asp-for="UploadedAt" />
+
+                <!-- Form Fields -->
+                <div class="row mb-3">
+                    <!-- File Name Field -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FileName" class="form-label fw-semibold"></label>
+                        <input asp-for="FileName" class="form-control" />
+                        <span asp-validation-for="FileName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Task Selection Dropdown -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TaskId" class="form-label fw-semibold"></label>
+                        <select asp-for="TaskId" class="form-select" asp-items="ViewBag.TaskId"></select>
+                        <span asp-validation-for="TaskId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Uploaded At (Read-only display) -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Uploaded At</label>
+                        <div class="form-control-plaintext text-dark">
+                            @Model.UploadedAt.ToString("MMM dd, yyyy HH:mm")
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <!-- Save Button -->
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Save
+                    </button>
+
+                    <!-- Delete Shortcut -->
+                    <a asp-action="Delete" asp-route-id="@Model.AttachmentId" class="btn btn-outline-danger px-4">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Validation Scripts -->
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

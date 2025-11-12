@@ -1,0 +1,191 @@
+﻿@{
+    // Set the page title and layout
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<div class="landing-hero-modern">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Hero Text Section -->
+            <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                <div class="hero-badge mb-3">
+                    <!-- Badge with project tagline -->
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill">
+                        <i class="bi bi-stars me-2"></i>Project Management Made Simple
+                    </span>
+                </div>
+                <!-- Main Hero Title -->
+                <h1 class="display-3 fw-bold text-dark mb-4">
+                    Welcome to <span class="text-primary">PlanIt</span>
+                </h1>
+                <!-- Hero Description -->
+                <p class="lead text-muted mb-4 fs-5">
+                    Organize your projects, track tasks, and collaborate with your team seamlessly.
+                    Stay productive and never miss a deadline.
+                </p>
+                <!-- Hero Buttons -->
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+                    <a asp-controller="Projects" asp-action="Index" class="btn btn-primary btn-lg px-4 shadow-sm">
+                        <i class="bi bi-briefcase-fill me-2"></i>View Projects
+                    </a>
+                    <a asp-controller="Tasks" asp-action="Index" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-list-check me-2"></i>View Tasks
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Illustration Section -->
+            <div class="col-lg-6">
+                <div class="hero-illustration">
+                    <div class="illustration-card">
+                        <i class="bi bi-kanban display-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5 my-5">
+    <!-- Section Title -->
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-dark mb-3">Everything You Need</h2>
+        <p class="text-muted fs-5">Powerful features to keep your team organized and productive</p>
+    </div>
+
+    <!-- Feature Cards Row -->
+    <div class="row g-4">
+        <!-- Projects Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <!-- Icon -->
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-briefcase-fill fs-1"></i>
+                    </div>
+                    <!-- Title and Description -->
+                    <h5 class="card-title fw-bold mb-3">Project Management</h5>
+                    <p class="card-text text-muted mb-4">
+                        Create and organize projects with ease. Track progress, set deadlines, and manage your workflow efficiently.
+                    </p>
+                    <!-- Button -->
+                    <a asp-controller="Projects" asp-action="Index" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i>Explore Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tasks Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <!-- Icon -->
+                    <div class="feature-icon bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-list-check fs-1"></i>
+                    </div>
+                    <!-- Title and Description -->
+                    <h5 class="card-title fw-bold mb-3">Task Tracking</h5>
+                    <p class="card-text text-muted mb-4">
+                        Assign tasks, set priorities, and monitor completion. Never lose track of what needs to be done.
+                    </p>
+                    <!-- Button -->
+                    <a asp-controller="Tasks" asp-action="Index" class="btn btn-outline-success w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i>View Tasks
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Collaboration Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <!-- Icon -->
+                    <div class="feature-icon bg-info bg-opacity-10 text-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-people-fill fs-1"></i>
+                    </div>
+                    <!-- Title and Description -->
+                    <h5 class="card-title fw-bold mb-3">Team Collaboration</h5>
+                    <p class="card-text text-muted mb-4">
+                        Work together seamlessly. Assign team members, share updates, and keep everyone in sync. Coordinate with clarity.
+                    </p>
+                    <!-- Button -->
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-outline-info w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i>Manage Team
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section py-5 my-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <!-- Stat Item 1 -->
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-icon text-primary mb-3">
+                        <i class="bi bi-graph-up-arrow display-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">Stay Organized</h3>
+                    <p class="text-muted">Keep all your projects and tasks in one centralized place</p>
+                </div>
+            </div>
+
+            <!-- Stat Item 2 -->
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-icon text-success mb-3">
+                        <i class="bi bi-lightning-charge-fill display-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">Work Faster</h3>
+                    <p class="text-muted">Streamline workflows and boost team productivity</p>
+                </div>
+            </div>
+
+            <!-- Stat Item 3 -->
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-icon text-info mb-3">
+                        <i class="bi bi-shield-check display-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">Never Miss Deadlines</h3>
+                    <p class="text-muted">Track due dates and stay on top of deliverables</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call To Action (CTA) Section -->
+<div class="cta-section py-5 my-5">
+    <div class="container">
+        <div class="card border-0 shadow-lg text-white" style="border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);">
+            <div class="card-body p-5 text-center">
+                <!-- CTA Title -->
+                <h2 class="display-5 fw-bold mb-3">Ready to Get Started?</h2>
+                <p class="lead mb-4 opacity-90">
+                    Jump right in and start organizing your work today
+                </p>
+                <!-- CTA Buttons -->
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a asp-controller="Projects" asp-action="Create" class="btn btn-light btn-lg px-5">
+                        <i class="bi bi-plus-circle me-2"></i>Create Project
+                    </a>
+                    <a asp-controller="Tasks" asp-action="Create" class="btn btn-outline-light btn-lg px-5">
+                        <i class="bi bi-plus-circle me-2"></i>Create Task
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

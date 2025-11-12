@@ -1,0 +1,212 @@
+@model IEnumerable<PlanIt.Models.User>
+
+@{
+    ViewData["Title"] = "Users"; // Page title
+}
+
+<div class="container-fluid px-4 py-5">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <!-- Page Title and Subtitle -->
+                <div>
+                    <h1 class="display-6 fw-bold text-dark mb-1">
+                        <i class="bi bi-people-fill text-primary me-2"></i>User Management
+                    </h1>
+                    <p class="text-muted mb-0">Manage and organize your team members</p>
+                </div>
+                <!-- Add User Button -->
+                <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-plus-circle me-2"></i>Add User
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body py-3">
+                    <div class="row g-3 align-items-center">
+                        <!-- Search Input -->
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0 ps-0"
+                                       placeholder="Search users by name or email..." id="searchInput">
+                            </div>
+                        </div>
+                        <!-- Role Filter Dropdown -->
+                        <div class="col-md-3">
+                            <select class="form-select" id="roleFilter">
+                                <option value="">All Roles</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Member">Member</option>
+                            </select>
+                        </div>
+                        <!-- Total Users Display -->
+                        <div class="col-md-3 text-end">
+                            <span class="text-muted">
+                                <strong id="userCount">@Model.Count()</strong> users total
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3 text-muted fw-semibold text-uppercase small">Name</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">Email</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">Role</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">Added On</th>
+                                    <th class="px-4 py-3 text-muted fw-semibold text-uppercase small text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Iterate through each user in the model -->
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="user-row border-bottom">
+                                        <!-- User Name with Avatar -->
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                                                     style="width: 40px; height: 40px;">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold text-dark">@item.FullName</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <!-- User Email -->
+                                        <td class="py-3">
+                                            <span class="text-muted">@item.Email</span>
+                                        </td>
+                                        <!-- User Role with Badge -->
+                                        <td class="py-3">
+                                            <span class="badge rounded-pill px-3 py-2
+                                                        @(item.Role == "Admin" ? "bg-danger bg-opacity-10 text-danger" : "bg-secondary bg-opacity-10 text-secondary")">
+                                                <i class="bi @(item.Role == "Admin" ? "bi-shield-fill-check" : "bi-person") me-1"></i>
+                                                @item.Role
+                                            </span>
+                                        </td>
+                                        <!-- User Created Date -->
+                                        <td class="py-3">
+                                            <span class="text-muted">
+                                                <i class="bi bi-calendar3 me-1"></i>
+                                                @item.CreatedAt.ToString("MMM dd, yyyy")
+                                            </span>
+                                        </td>
+                                        <!-- Action Buttons -->
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex justify-content-end gap-2">
+                                                <a asp-action="Details" asp-route-id="@item.UserId"
+                                                   class="btn btn-sm btn-light border"
+                                                   data-bs-toggle="tooltip" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@item.UserId"
+                                                   class="btn btn-sm btn-outline-primary"
+                                                   data-bs-toggle="tooltip" title="Edit User">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.UserId"
+                                                   class="btn btn-sm btn-outline-danger"
+                                                   data-bs-toggle="tooltip" title="Delete User">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Display when no users exist -->
+    @if (!Model.Any())
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="bi bi-people display-1 text-muted mb-3"></i>
+                    <h3 class="text-muted">No users found</h3>
+                    <p class="text-muted mb-4">Get started by creating your first user</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Create First User
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Initialize Bootstrap Tooltips -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+
+<!-- Search and Role Filter Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const roleFilter = document.getElementById("roleFilter");
+        const userRows = document.querySelectorAll(".user-row");
+        const userCount = document.getElementById("userCount");
+
+        function filterUsers() {
+            const searchValue = searchInput.value.toLowerCase();
+            const selectedRole = roleFilter.value;
+            let visibleCount = 0;
+
+            // Loop through each user row
+            userRows.forEach(row => {
+                const name = row.querySelector("td:nth-child(1) .fw-semibold")?.textContent.toLowerCase() || "";
+                const email = row.querySelector("td:nth-child(2)")?.textContent.toLowerCase() || "";
+                const role = row.querySelector("td:nth-child(3) span")?.textContent.trim() || "";
+
+                // Check if row matches search and role filter
+                const matchesSearch = name.includes(searchValue) || email.includes(searchValue);
+                const matchesRole = !selectedRole || role === selectedRole;
+
+                if (matchesSearch && matchesRole) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            // Update total visible users count
+            userCount.textContent = visibleCount;
+        }
+
+        // Attach event listeners for search input and role filter
+        searchInput.addEventListener("input", filterUsers);
+        roleFilter.addEventListener("change", filterUsers);
+    });
+</script>

@@ -1,0 +1,72 @@
+@model PlanIt.Models.Project
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-briefcase-fill text-primary me-2"></i>Project Details
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Project Details Card -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Project Name & Description -->
+            <h4 class="fw-semibold text-dark mb-3">@Model.ProjectName</h4>
+            <p class="text-muted mb-4">@Model.Description</p>
+
+            <!-- Project Information Grid -->
+            <div class="row mb-3">
+                <!-- Start Date -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Start Date:</strong>
+                    <div>@Model.StartDate.ToString("MMMM dd, yyyy")</div>
+                </div>
+
+                <!-- End Date -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">End Date:</strong>
+                    <div>
+                        @(Model.EndDate.HasValue? Model.EndDate.Value.ToString("MMMM dd, yyyy") : "Not set")
+                    </div>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Status:</strong>
+                    <div>
+                        <span class="badge
+                            @(Model.Status == "Completed" ? "bg-success" : Model.Status == "In Progress" ? "bg-primary" : "bg-secondary")"> @Model.Status
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Created By -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Created By:</strong>
+                    <div>@Model.CreatedByUser?.FullName</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+                <!-- Edit Project -->
+                <a asp-action="Edit" asp-route-id="@Model.ProjectId" class="btn btn-primary">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+
+                <!-- View Tasks associated with this project -->
+                <a asp-action="Tasks" asp-route-id="@Model.ProjectId" class="btn btn-outline-info">
+                    <i class="bi bi-list-task"></i> View Tasks
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

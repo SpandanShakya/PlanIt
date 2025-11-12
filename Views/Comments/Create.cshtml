@@ -1,0 +1,93 @@
+@model PlanIt.Models.Comment
+
+@{
+    ViewData["Title"] = "Create Comment";
+}
+
+<!-- ===================================== -->
+<!-- Page: Create Comment -->
+<!-- Description: Allows users to add a new comment linked to a task and user -->
+<!-- ===================================== -->
+
+<div class="container my-3">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-plus-circle text-primary me-2"></i>Add Comment
+        </h1>
+        <!-- Back to List Button -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Comment Form Card -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Header -->
+            <h4 class="mb-3 text-secondary">Comment Details</h4>
+            <hr />
+
+            <!-- Comment Form -->
+            <form asp-action="Create">
+                <!-- Validation Summary -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Comment Content Input -->
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label fw-semibold">Content</label>
+                    <input asp-for="Content" class="form-control" placeholder="Enter comment content" />
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+
+                <!-- User Selection Dropdown -->
+                <div class="mb-3">
+                    <label asp-for="UserId" class="form-label fw-semibold">User</label>
+                    <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId"></select>
+                    <span asp-validation-for="UserId" class="text-danger"></span>
+                </div>
+
+                <!-- Task Selection Dropdown -->
+                <div class="mb-5">
+                    <label asp-for="TaskId" class="form-label fw-semibold">Task</label>
+                    <select id="taskDropdown" asp-for="TaskId" class="form-select" asp-items="ViewBag.TaskId"></select>
+                    <span asp-validation-for="TaskId" class="text-danger"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-save"></i> Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================== -->
+<!-- Scripts Section -->
+<!-- Description: Includes client-side validation and dynamic task-user linkage -->
+<!-- ===================================== -->
+@section Scripts {
+    @* Validation script partial for client-side validation *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Auto-set ProjectId based on selected Task
+
+        const taskDropdown = document.getElementById("taskDropdown");
+        const projectIdInput = document.getElementById("ProjectId");
+
+        // Update ProjectId when Task changes
+        taskDropdown.addEventListener("change", function () {
+            const selectedOption = taskDropdown.selectedOptions[0];
+            projectIdInput.value = selectedOption.getAttribute("data-project-id");
+        });
+
+        // Trigger initial value assignment on page load
+        taskDropdown.dispatchEvent(new Event('change'));
+    </script>
+}

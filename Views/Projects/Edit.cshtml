@@ -1,0 +1,103 @@
+@model PlanIt.Models.Project
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="container my-2">
+    <!-- Header Section: Title and Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-pencil-square text-primary me-2"></i>Edit Project
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container for Form -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <h4 class="mb-3 text-secondary">Project Details</h4>
+            <hr />
+
+            <!-- Edit Project Form -->
+            <form asp-action="Edit">
+                <!-- Validation summary -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="ProjectId" />
+
+                <!-- Project Name -->
+                <div class="mb-3">
+                    <label asp-for="ProjectName" class="form-label fw-semibold">Project Name</label>
+                    <input asp-for="ProjectName" class="form-control" placeholder="Enter project name" />
+                    <span asp-validation-for="ProjectName" class="text-danger"></span>
+                </div>
+
+                <!-- Project Description -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter project description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <!-- Created By and Status -->
+                <div class="row">
+                    <!-- Created By (readonly) -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Created By</label>
+                        <input type="text" class="form-control" value="@Model.CreatedByUser?.FullName" readonly />
+                    </div>
+
+                    <!-- Status Dropdown -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Status" class="form-label fw-semibold"></label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Requested">Requested</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Start Date and End Date -->
+                <div class="row">
+                    <!-- Start Date (readonly) -->
+                    <div class="col-md-6 mb-5">
+                        <label asp-for="StartDate" class="form-label fw-semibold">Start Date</label>
+                        <input class="form-control" type="text" readonly
+                               value="@Model.StartDate.ToString("MMM dd, yyyy")" />
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+
+                    <!-- End Date (editable) -->
+                    <div class="col-md-6 mb-5">
+                        <label asp-for="EndDate" class="form-label fw-semibold">End Date</label>
+                        <input asp-for="EndDate" class="form-control" type="date" />
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- Save Changes -->
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-save"></i> Save Changes
+                    </button>
+                    <!-- Delete Project -->
+                    <a asp-action="Delete" asp-route-id="@Model.ProjectId" class="btn btn-outline-danger px-4">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        // Include validation scripts partial
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

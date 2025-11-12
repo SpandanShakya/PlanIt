@@ -1,0 +1,68 @@
+@model PlanIt.Models.Project
+
+@{
+    ViewData["Title"] = "Delete Project";
+}
+
+<div class="container my-2">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-trash-fill text-primary me-2"></i>Delete Project
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Project Details Card -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <h4 class="mb-3 text-secondary">Project Details</h4>
+            <hr />
+
+            <!-- Project Information Display -->
+            <dl class="row mb-4">
+                <dt class="col-sm-2">Project Name</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.ProjectName</span></dd>
+
+                <dt class="col-sm-2">Description</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.Description</span></dd>
+
+                <dt class="col-sm-2">Status</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.Status</span></dd>
+
+                <dt class="col-sm-2">Created By</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.CreatedByUser?.FullName</span></dd>
+
+                <dt class="col-sm-2">Start Date</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.StartDate.ToString("MMM dd, yyyy")</span></dd>
+
+                <dt class="col-sm-2">End Date</dt>
+                <dd class="col-sm-10 mb-0"><span class="form-control-plaintext">@Model.EndDate?.ToString("MMM dd, yyyy")</span></dd
+            </dl>
+
+            <!-- Delete Form -->
+            <form asp-action="Delete" onsubmit="return confirmDeletion()">
+                <input type="hidden" asp-for="ProjectId" />
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Confirm deletion alert
+        function confirmDeletion() {
+            return confirm('Are you sure you want to delete this project? This action cannot be undone.');
+        }
+    </script>
+}

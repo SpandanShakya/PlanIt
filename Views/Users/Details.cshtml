@@ -1,0 +1,67 @@
+@model PlanIt.Models.User
+
+@{
+    ViewData["Title"] = "User Details"; // Set the page title
+}
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- Page Title with User Icon -->
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-person-circle text-primary me-2"></i>User Details
+        </h1>
+        <!-- Back Button to Users List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container for User Information -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Title -->
+            <h4 class="fw-semibold text-dark mb-3">User Information</h4>
+            <hr />
+
+            <!-- User Information Grid -->
+            <div class="row mb-3">
+                <!-- Full Name -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Full Name:</strong>
+                    <div class="text-dark">@Model.FullName</div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Email:</strong>
+                    <div class="text-dark">@Model.Email</div>
+                </div>
+
+                <!-- Role -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Role:</strong>
+                    <div class="text-dark">@Model.Role</div>
+                </div>
+
+                <!-- Created At -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Created At:</strong>
+                    <div class="text-dark">@Model.CreatedAt.ToString("MMM dd, yyyy")</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <!-- Edit Button -->
+                <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-primary">
+                    <i class="bi bi-pencil-square me-1"></i> Edit
+                </a>
+                <!-- Back Button -->
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-list-ul me-1"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

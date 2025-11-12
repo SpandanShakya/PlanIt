@@ -1,0 +1,68 @@
+@model PlanIt.Models.Comment
+
+@{
+    // Set the page title for the view
+    ViewData["Title"] = "Comment Details";
+}
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-1">
+            <i class="bi bi-chat-left-text text-primary me-2"></i>Comment Details
+        </h1>
+        <!-- Navigation: Back to Comment List -->
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!-- Card Container for Comment Details -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4">
+            <!-- Section Header -->
+            <h4 class="fw-semibold text-dark mb-3">Comment Information</h4>
+            <hr />
+
+            <!-- Comment Data Display -->
+            <div class="row mb-3">
+                <!-- Comment Content -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Content:</strong>
+                    <div class="text-dark">@Model.Content</div>
+                </div>
+
+                <!-- User who made the comment -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">User:</strong>
+                    <div class="text-dark">@Model.User?.FullName</div>
+                </div>
+
+                <!-- Associated Task -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Task:</strong>
+                    <div class="text-dark">@Model.Task?.Title</div>
+                </div>
+
+                <!-- Creation Timestamp -->
+                <div class="col-md-6 mb-3">
+                    <strong class="text-secondary">Created At:</strong>
+                    <div class="text-dark">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <!-- Edit Button -->
+                <a asp-action="Edit" asp-route-id="@Model.CommentId" class="btn btn-primary">
+                    <i class="bi bi-pencil-square me-1"></i> Edit
+                </a>
+
+                <!-- Back to List Button -->
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-list-ul me-1"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,135 @@
+@model IEnumerable<PlanIt.Models.Comment>
+
+@{
+    // Set the page title for the view
+    ViewData["Title"] = "Comments";
+}
+
+<div class="container-fluid px-4 py-5">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <!-- Page Title and Subtitle -->
+                    <h1 class="display-6 fw-bold text-dark mb-1">
+                        <i class="bi bi-chat-left-dots text-primary me-2"></i>Comments
+                    </h1>
+                    <p class="text-muted mb-0">View and manage task comments</p>
+                </div>
+                <!-- Button to add a new comment -->
+                <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-plus-circle me-2"></i>Add Comment
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Table Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle" id="commentsTable">
+                            <!-- Table Header -->
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3 text-muted fw-semibold text-uppercase small">Comment</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">Task</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">User</th>
+                                    <th class="py-3 text-muted fw-semibold text-uppercase small">Created At</th>
+                                    <th class="px-4 py-3 text-muted fw-semibold text-uppercase small text-end"></th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table Body -->
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr class="border-bottom">
+                                            <!-- Comment Content -->
+                                            <td class="px-4 py-3">
+                                                <div class="text-dark">@item.Content</div>
+                                            </td>
+
+                                            <!-- Associated Task -->
+                                            <td class="py-3">
+                                                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1">
+                                                    <i class="bi bi-list-check me-1"></i>@item.Task?.Title
+                                                </span>
+                                            </td>
+
+                                            <!-- User Info -->
+                                            <td class="py-3">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-circle bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                                                         style="width: 40px; height: 40px;">
+                                                        <i class="bi bi-person-fill"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-semibold text-dark">@item.User?.FullName</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <!-- Created At -->
+                                            <td class="py-3 text-muted small">
+                                                <i class="bi bi-calendar-event me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                            </td>
+
+                                            <!-- Action Buttons: Details, Edit, Delete -->
+                                            <td class="px-4 py-3">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a asp-action="Details" asp-route-id="@item.CommentId" class="btn btn-sm btn-light border" data-bs-toggle="tooltip" title="View Details">
+                                                        <i class="bi bi-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.CommentId" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Edit">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.CommentId" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Delete">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <!-- No comments message -->
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5">
+                                            <div class="text-center">
+                                                <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                                                <h3 class="text-muted">No comments found</h3>
+                                                <p class="text-muted mb-4">Add comments to tasks to see them here</p>
+                                                <a asp-action="Create" class="btn btn-primary">
+                                                    <i class="bi bi-plus-circle me-2"></i>Add Comment
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Initialize Bootstrap tooltips for all elements with data-bs-toggle="tooltip"
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+}
