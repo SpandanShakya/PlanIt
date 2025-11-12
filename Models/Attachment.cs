@@ -21,5 +21,6 @@ namespace PlanIt.Models
 
         // Navigation property.
         public Task? Task { get; set; }
+
     }
 }

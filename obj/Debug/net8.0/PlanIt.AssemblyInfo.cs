@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlanIt")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+23565ae660478213737484650e4b1ed4a48f3d3f")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlanIt")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlanIt")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

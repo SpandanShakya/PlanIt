@@ -271,14 +271,5 @@ Preserve foreign key values on edit to avoid overwriting relationships
 Author: Spandan Shakya
 Framework: ASP.NET Core MVC
 Database: SQL Server
-License: MIT (optional)
-
-🖼️ Screenshots (Coming Soon)
-
-Add screenshots of your app once ready:
-
-![Dashboard](screenshots/dashboard.png)
-![Task List](screenshots/tasks.png)
-![Project Details](screenshots/project-details.png)
 
 ✨ PlanIt — Work together seamlessly. Assign team members, share updates, and keep everyone in sync.
