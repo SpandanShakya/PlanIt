@@ -9,7 +9,7 @@
 
 ---
 
-🚀 Features
+## Features
 
 ✅ Project Management
 
@@ -57,7 +57,7 @@ Dynamic search and project filters
 
 Icons and badges for better task visualization
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 Category Technology
 
@@ -75,7 +75,7 @@ IDE Visual Studio 2022 / VS Code
 
 File Storage Local directory (wwwroot/attachments/)
 
-📁 Folder Structure
+## 📁 Folder Structure
 
 PlanIt/
 
@@ -121,7 +121,7 @@ PlanIt/
 
 └── README.md # Project documentation
 
-⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 
 1️⃣ Clone the Repository
 
@@ -173,15 +173,7 @@ dotnet ef database update
 
 dotnet run
 
-Open the app in your browser:
-
-https://localhost:5001
-
-or
-
-http://localhost:5000
-
-💡 Usage Guide
+## 💡 Usage Guide
 
 👤 Users
 
@@ -209,11 +201,11 @@ Add comments on tasks to facilitate collaboration and discussion.
 
 Use the task index page to filter by project or search by title, project name, or assigned user.
 
-🧠 System Workflow
+## 🧠 System Workflow
 
 User → Creates Project → Adds Tasks → Assigns Users → Uploads Attachments → Adds Comments
 
-Entity Relationships:
+## Entity Relationships:
 
 Project (1) → (M) Task
 
@@ -225,7 +217,7 @@ User (1) → (M) Project (CreatedBy)
 
 User (1) → (M) Task (AssignedTo)
 
-🔐 Validation & Error Handling
+## 🔐 Validation & Error Handling
 
 Validation handled via Data Annotations ([Required], [StringLength], [EmailAddress], etc.)
 
@@ -237,7 +229,7 @@ File I/O operations safely handle missing or inaccessible files.
 
 Cascade delete prevention handled via OnDelete(DeleteBehavior.Restrict) or DeleteBehavior.NoAction.
 
-📂 File Uploads & Serving
+## 📂 File Uploads & Serving
 
 Uploaded files are stored under wwwroot/attachments/ for direct access.
 
@@ -257,7 +249,7 @@ When deleting:
 
 Remove both the DB record and the physical file (if it exists)
 
-⚠️ Troubleshooting & Notes
+## ⚠️ Troubleshooting & Notes
 
 ❗ EF Tools Missing
 
@@ -279,7 +271,7 @@ File path uses relative path (attachments/filename.ext)
 
 app.UseStaticFiles() is added in Program.cs
 
-🧩 Development Notes
+## 🧩 Development Notes
 
 Use ViewBag or ViewData for dropdowns (projects, users)
 
@@ -289,7 +281,7 @@ Keep foreign key properties for binding on POST requests
 
 Preserve foreign key values on edit to avoid overwriting relationships
 
-🚧 Future Enhancements
+## 🚧 Future Enhancements
 
 🔔 Real-time notifications with SignalR
 
@@ -301,7 +293,7 @@ Preserve foreign key values on edit to avoid overwriting relationships
 
 📨 Email notifications for task updates and deadlines
 
-👨‍💻 Developer Info
+## 👨‍💻 Developer Info
 
 Author: Spandan Shakya
 
@@ -309,4 +301,6 @@ Framework: ASP.NET Core MVC
 
 Database: SQL Server
 
-✨ PlanIt — Work together seamlessly. Assign team members, share updates, and keep everyone in sync.
+##
+
+## ✨ PlanIt — Work together seamlessly. Assign team members, share updates, and keep everyone in sync.

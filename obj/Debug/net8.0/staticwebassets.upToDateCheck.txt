@@ -1,6 +1,3 @@
-wwwroot\attachments\Readme.txt
-wwwroot\attachments\Spandan-Resume.pdf
-wwwroot\css\planit.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\js\site.js
@@ -61,3 +58,6 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\css\planit.css
+wwwroot\attachments\Spandan-Resume.pdf
+wwwroot\attachments\Readme.txt
